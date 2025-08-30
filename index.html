@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced CEO Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="container">
+                <div class="header-content">
+                    <h1>Enhanced CEO Dashboard</h1>
+                    <div class="controls-section">
+                        <div class="week-selector">
+                            <label class="form-label" for="weekSelect">Select Week:</label>
+                            <select id="weekSelect" class="form-control">
+                                <option value="all">All Weeks</option>
+                                <option value="week1">Week 1 (21/04 - 27/04)</option>
+                                <option value="week2">Week 2 (28/04 - 04/05)</option>
+                                <option value="week3">Week 3 (05/05 - 11/05)</option>
+                                <option value="week4">Week 4 (12/05 - 18/05)</option>
+                                <option value="week5">Week 5 (19/05 - 25/05)</option>
+                                <option value="week6">Week 6 (26/05 - 01/06)</option>
+                                <option value="week7">Week 7 (02/06 - 08/06)</option>
+                            </select>
+                        </div>
+                        <button class="btn btn--outline" id="exportAllBtn">📥 Export All Charts</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="container">
+                <!-- KPI Cards Section -->
+                <section class="kpi-section">
+                    <div class="kpi-grid">
+                        <div class="kpi-card" style="background: var(--color-bg-1);">
+                            <div class="kpi-icon">👥</div>
+                            <div class="kpi-content">
+                                <div class="kpi-value" id="totalUsers">2,847</div>
+                                <div class="kpi-label">Total Active Users</div>
+                                <div class="kpi-change positive">+12.5%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="kpi-card" style="background: var(--color-bg-2);">
+                            <div class="kpi-icon">💰</div>
+                            <div class="kpi-content">
+                                <div class="kpi-value" id="weeklyRevenue">₹53.06L</div>
+                                <div class="kpi-label">Weekly Revenue</div>
+                                <div class="kpi-change positive">+8.3%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="kpi-card" style="background: var(--color-bg-3);">
+                            <div class="kpi-icon">📊</div>
+                            <div class="kpi-content">
+                                <div class="kpi-value" id="cacValue">₹4,250</div>
+                                <div class="kpi-label">Customer Acquisition Cost</div>
+                                <div class="kpi-change positive">-15.2%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="kpi-card" style="background: var(--color-bg-4);">
+                            <div class="kpi-icon">🎯</div>
+                            <div class="kpi-content">
+                                <div class="kpi-value" id="conversionRate">23.4%</div>
+                                <div class="kpi-label">Lead Conversion Rate</div>
+                                <div class="kpi-change positive">+5.7%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="kpi-card" style="background: var(--color-bg-5);">
+                            <div class="kpi-icon">✅</div>
+                            <div class="kpi-content">
+                                <div class="kpi-value" id="taskCompletion">1,847</div>
+                                <div class="kpi-label">Tasks Completed</div>
+                                <div class="kpi-change positive">+18.9%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="kpi-card" style="background: var(--color-bg-6);">
+                            <div class="kpi-icon">📈</div>
+                            <div class="kpi-content">
+                                <div class="kpi-value" id="marketRoi">287%</div>
+                                <div class="kpi-label">Market ROI</div>
+                                <div class="kpi-change positive">+24.1%</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Main Charts Section -->
+                <section class="charts-section">
+                    <div class="charts-grid">
+                        <!-- Row 1: Financial & Growth -->
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <h3>User Growth Trends</h3>
+                                <button class="btn btn--sm btn--outline export-chart-btn" data-chart="userGrowthChart">📥</button>
+                            </div>
+                            <div class="chart-content">
+                                <div style="position: relative; height: 300px;">
+                                    <canvas id="userGrowthChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <h3>Weekly Revenue Trend</h3>
+                                <button class="btn btn--sm btn--outline export-chart-btn" data-chart="revenueChart">📥</button>
+                            </div>
+                            <div class="chart-content">
+                                <div style="position: relative; height: 300px;">
+                                    <canvas id="revenueChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <h3>Customer Acquisition Cost (CAC)</h3>
+                                <button class="btn btn--sm btn--outline export-chart-btn" data-chart="cacChart">📥</button>
+                            </div>
+                            <div class="chart-content">
+                                <div style="position: relative; height: 300px;">
+                                    <canvas id="cacChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Row 2: Marketing & Lead Performance -->
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <h3>Lead Conversion Funnel</h3>
+                                <button class="btn btn--sm btn--outline export-chart-btn" data-chart="funnelChart">📥</button>
+                            </div>
+                            <div class="chart-content">
+                                <div style="position: relative; height: 300px;">
+                                    <canvas id="funnelChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <h3>Market ROI Analysis</h3>
+                                <button class="btn btn--sm btn--outline export-chart-btn" data-chart="roiChart">📥</button>
+                            </div>
+                            <div class="chart-content">
+                                <div style="position: relative; height: 300px;">
+                                    <canvas id="roiChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <h3>Outreach Performance</h3>
+                                <button class="btn btn--sm btn--outline export-chart-btn" data-chart="outreachChart">📥</button>
+                            </div>
+                            <div class="chart-content">
+                                <div style="position: relative; height: 300px;">
+                                    <canvas id="outreachChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Row 3: Operations & Team -->
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <h3>Department Performance</h3>
+                                <button class="btn btn--sm btn--outline export-chart-btn" data-chart="departmentChart">📥</button>
+                            </div>
+                            <div class="chart-content">
+                                <div style="position: relative; height: 300px;">
+                                    <canvas id="departmentChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <h3>Team Productivity Trends</h3>
+                                <button class="btn btn--sm btn--outline export-chart-btn" data-chart="productivityChart">📥</button>
+                            </div>
+                            <div class="chart-content">
+                                <div style="position: relative; height: 300px;">
+                                    <canvas id="productivityChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <h3>HR Pipeline Flow</h3>
+                                <button class="btn btn--sm btn--outline export-chart-btn" data-chart="hrPipelineChart">📥</button>
+                            </div>
+                            <div class="chart-content">
+                                <div style="position: relative; height: 300px;">
+                                    <canvas id="hrPipelineChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Row 4: Engagement & System Usage -->
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <h3>User Engagement Metrics</h3>
+                                <button class="btn btn--sm btn--outline export-chart-btn" data-chart="engagementChart">📥</button>
+                            </div>
+                            <div class="chart-content">
+                                <div style="position: relative; height: 300px;">
+                                    <canvas id="engagementChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="chart-container chart-wide">
+                            <div class="chart-header">
+                                <h3>System Usage Heatmap</h3>
+                                <button class="btn btn--sm btn--outline export-chart-btn" data-chart="heatmapChart">📥</button>
+                            </div>
+                            <div class="chart-content">
+                                <div style="position: relative; height: 300px;">
+                                    <canvas id="heatmapChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <div class="container">
+                <div class="footer-content">
+                    <p>Dashboard last updated: <span id="lastUpdated">29/08/2025, 5:00 PM IST</span></p>
+                    <p>Data period: 21/04/2025 - 15/06/2025 (7 weeks)</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>Updating charts...</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
